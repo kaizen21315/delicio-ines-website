@@ -1,0 +1,78 @@
+/* GLOBAL Rules*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    width: 2rem;
+    max-width: 100%;
+    height: auto;
+}
+
+svg {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+ul {
+    list-style: none;
+}
+
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.2;
+}
+
+:root {
+
+    /* COLORS */
+    --color-primary: #F8F3ED;
+    --color-secondary: #F0E6DA;
+
+    --color-accent: #C5A46D;
+    --color-accent-dark: #A77D43;
+
+    --color-dark: #49382C;
+    --color-text: #5B4638;
+    --color-muted: #8A7766;
+
+    --color-white: #FFFEFC;
+    --color-border: #E5D2B8;
+
+}

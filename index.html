@@ -23,13 +23,314 @@
     <meta property="og:locale" content="fr_DZ">
 
     <!-- Mobile browser color -->
-    <meta name="theme-color" content="#C9A66B">
+    <meta name="theme-color" content="#F8F3ED">
 
     <!-- Styles & script -->
     <link rel="stylesheet" href="style.css">
     <script src="main.js" defer></script>
 </head>
 <body>
+
+    <header>
+        <div class="stripe">
+            <svg fill="#ffffff" version="1.2" baseProfile="tiny" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 448 512" xml:space="preserve" stroke="#ffffff" color="rgb(255, 255, 255)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <g> <path d="M222.987,510c31.418,0,57.529-22.646,62.949-52.5H160.038C165.458,487.354,191.569,510,222.987,510z"></path> <path d="M432.871,352.059c-22.25-22.25-49.884-32.941-49.884-141.059c0-79.394-57.831-145.269-133.663-157.83h-4.141 c4.833-5.322,7.779-12.389,7.779-20.145c0-16.555-13.42-29.975-29.975-29.975s-29.975,13.42-29.975,29.975 c0,7.755,2.946,14.823,7.779,20.145h-4.141C120.818,65.731,62.987,131.606,62.987,211c0,108.118-27.643,118.809-49.893,141.059 C-17.055,382.208,4.312,434,47.035,434H398.93C441.568,434,463.081,382.269,432.871,352.059z"></path> </g> </g></svg>
+            <p><span class="highlight">Rappel important:</span> Commande 7 jours à l'avance</p>
+        </div>
+        <nav>
+            <a href="#" class="logo-link">
+                <img src="./assets/pics/logo-image.png" alt="Délicio Ines, Cake Design &amp; Pâtisserie">
+            </a>
+
+            <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#A77D43" color="rgb(167, 125, 67)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path d="M1 12C1 11.4477 1.44772 11 2 11H22C22.5523 11 23 11.4477 23 12C23 12.5523 22.5523 13 22 13H2C1.44772 13 1 12.5523 1 12Z" fill="#A77D43"></path> <path d="M1 4C1 3.44772 1.44772 3 2 3H22C22.5523 3 23 3.44772 23 4C23 4.55228 22.5523 5 22 5H2C1.44772 5 1 4.55228 1 4Z" fill="#A77D43"></path> <path d="M1 20C1 19.4477 1.44772 19 2 19H22C22.5523 19 23 19.4477 23 20C23 20.5523 22.5523 21 22 21H2C1.44772 21 1 20.5523 1 20Z" fill="#A77D43"></path> </g></svg>
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-description">
+                <h1>DÉLICIO INES</h1>
+                <h2>Cake Design &amp; Pâtisserie</h2>
+                <p>Des créations gourmandes, imaginées avec passion et réalisées avec soin pour rendre vos moments inoubliables.</p>
+                <a href="#menu" class="btn btn-secondary">Découvrir nos créations</a>
+            </div>
+
+            <div class="hero-image">
+                <img src="./assets/pics/hero-phone.jpeg" alt="Gâteau d'anniversaire">
+            </div>
+
+            
+        </section>
+
+        <section class="menu" id="menu">
+            <div class="menu-title">
+                <h2>Notre Menu</h2>
+                <p>Des gâteaux pour toutes vos occasions spéciales</p>
+            </div>
+
+            <div class="menu-items">
+                <fieldset class="shapes">
+                    <legend>1. Choisissez une forme</legend>
+                    <label class="shape">
+                        <input type="radio" name="shape" value="rond" checked>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" transform="matrix(1, 0, 0, 1, 0, 0)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM16.0303 8.96967C16.3232 9.26256 16.3232 9.73744 16.0303 10.0303L11.0303 15.0303C10.7374 15.3232 10.2626 15.3232 9.96967 15.0303L7.96967 13.0303C7.67678 12.7374 7.67678 12.2626 7.96967 11.9697C8.26256 11.6768 8.73744 11.6768 9.03033 11.9697L10.5 13.4393L12.7348 11.2045L14.9697 8.96967C15.2626 8.67678 15.7374 8.67678 16.0303 8.96967Z" fill="#C5A46D"></path> </g></svg>
+                        <img src="./assets/pics/rounded-cake-shape.png" alt="Forme ronde">
+                        <span>Rond</span>
+                    </label>
+
+                    <label class="shape">
+                        <input type="radio" name="shape" value="rectangulaire">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" transform="matrix(1, 0, 0, 1, 0, 0)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM16.0303 8.96967C16.3232 9.26256 16.3232 9.73744 16.0303 10.0303L11.0303 15.0303C10.7374 15.3232 10.2626 15.3232 9.96967 15.0303L7.96967 13.0303C7.67678 12.7374 7.67678 12.2626 7.96967 11.9697C8.26256 11.6768 8.73744 11.6768 9.03033 11.9697L10.5 13.4393L12.7348 11.2045L14.9697 8.96967C15.2626 8.67678 15.7374 8.67678 16.0303 8.96967Z" fill="#C5A46D"></path> </g></svg>
+                        <img src="./assets/pics/rectangle-cake-shape.png" alt="Forme rectangulaire">
+                        <span>Rectangulaire</span>
+                    </label>
+
+                    <label class="shape">
+                        <input type="radio" name="shape" value="carre">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" transform="matrix(1, 0, 0, 1, 0, 0)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM16.0303 8.96967C16.3232 9.26256 16.3232 9.73744 16.0303 10.0303L11.0303 15.0303C10.7374 15.3232 10.2626 15.3232 9.96967 15.0303L7.96967 13.0303C7.67678 12.7374 7.67678 12.2626 7.96967 11.9697C8.26256 11.6768 8.73744 11.6768 9.03033 11.9697L10.5 13.4393L12.7348 11.2045L14.9697 8.96967C15.2626 8.67678 15.7374 8.67678 16.0303 8.96967Z" fill="#C5A46D"></path> </g></svg>
+                        <img src="./assets/pics/square-cake-shape.png" alt="Forme carrée">
+                        <span>Carré</span>
+                    </label>
+                </fieldset>
+
+                <fieldset class="sizes">
+                    <legend>2. Choisissez une taille</legend>
+                    <label class="size">
+                        <input type="radio" name="size" value="7" checked>
+                        <span>7 cm (2 à 3 parts)</span>
+                    </label>
+
+                    <label class="size">
+                        <input type="radio" name="size" value="12">
+                        <span>12 cm (5 à 7 parts)</span>
+                    </label>
+
+                    <label class="size">
+                        <input type="radio" name="size" value="16">
+                        <span>16 cm (11 à 13 parts)</span>
+                    </label>
+
+                    <label class="size">
+                        <input type="radio" name="size" value="21">
+                        <span>21 cm (15 à 18 parts)</span>
+                    </label>
+
+                    <label class="size">
+                        <input type="radio" name="size" value="26">
+                        <span>26 cm</span>
+                    </label>
+
+                    <label class="size">
+                        <input type="radio" name="size" value="31">
+                        <span>31 cm</span>
+                    </label>
+                </fieldset>
+
+                <div class="important-notice">
+                    <div class="cake-icon">
+                        <svg fill="#C5A46D" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32" xml:space="preserve" stroke="#C5A46D" stroke-width="0.096" color="rgb(197, 164, 109)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path id="wedding--cake_1_" d="M31,26.36v-0.72h-2.64V17c0-0.75-0.61-1.36-1.36-1.36h-2.64V9c0-0.75-0.61-1.36-1.36-1.36h-2.64V2 c0-0.75-0.61-1.36-1.36-1.36h-6c-0.75,0-1.36,0.61-1.36,1.36v5.64H9C8.25,7.64,7.64,8.25,7.64,9v6.64H5c-0.75,0-1.36,0.61-1.36,1.36 v8.64H1v0.721h14.64v4.279H11v0.721h10V30.64h-4.64v-4.28H31z M8.36,11.192C8.552,11.296,8.767,11.36,9,11.36 c0.395,0,0.751-0.169,1-0.439c0.497,0.54,1.503,0.54,2,0c0.497,0.54,1.503,0.54,2,0c0.497,0.54,1.503,0.54,2,0 c0.498,0.541,1.503,0.54,2,0c0.498,0.54,1.502,0.54,2,0c0.498,0.54,1.502,0.54,2,0c0.249,0.27,0.604,0.439,1,0.439 c0.232,0,0.448-0.064,0.64-0.167v4.447H8.36V11.192z M12.36,4.192C12.552,4.296,12.767,4.36,13,4.36c0.395,0,0.751-0.169,1-0.439 c0.497,0.54,1.503,0.54,2,0c0.498,0.541,1.503,0.54,2,0c0.249,0.27,0.604,0.439,1,0.439c0.232,0,0.448-0.064,0.64-0.167V7.64h-7.28 C12.36,7.64,12.36,4.192,12.36,4.192z M12.36,2c0-0.353,0.287-0.64,0.64-0.64h6c0.353,0,0.64,0.287,0.64,0.64v1 c0,0.353-0.287,0.64-0.64,0.64S18.36,3.353,18.36,3c0-0.199-0.161-0.36-0.36-0.36S17.64,2.801,17.64,3c0,0.353-0.287,0.64-0.64,0.64 c-0.353,0-0.64-0.287-0.64-0.64c0-0.199-0.161-0.36-0.36-0.36S15.64,2.801,15.64,3c0,0.353-0.287,0.64-0.64,0.64 S14.36,3.353,14.36,3c0-0.199-0.161-0.36-0.36-0.36S13.64,2.801,13.64,3c0,0.353-0.287,0.64-0.64,0.64S12.36,3.353,12.36,3V2z M8.36,9c0-0.353,0.287-0.64,0.64-0.64h14c0.353,0,0.64,0.287,0.64,0.64v1c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36S21.64,9.801,21.64,10c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36S19.64,9.801,19.64,10c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36S17.64,9.801,17.64,10c0,0.353-0.287,0.64-0.64,0.64c-0.353,0-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36S15.64,9.801,15.64,10c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36S13.64,9.801,13.64,10c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36S11.64,9.801,11.64,10c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36S9.64,9.801,9.64,10c0,0.353-0.287,0.64-0.64,0.64S8.36,10.353,8.36,10V9z M4.36,17 c0-0.353,0.287-0.64,0.64-0.64h22c0.353,0,0.64,0.287,0.64,0.64v2c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36s-0.36,0.161-0.36,0.36c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36s-0.36,0.161-0.36,0.36c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36s-0.36,0.161-0.36,0.36c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36s-0.36,0.161-0.36,0.36c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36s-0.36,0.161-0.36,0.36c0,0.353-0.287,0.64-0.64,0.64c-0.353,0-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36s-0.36,0.161-0.36,0.36c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36s-0.36,0.161-0.36,0.36c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36s-0.36,0.161-0.36,0.36c0,0.353-0.287,0.64-0.64,0.64s-0.64-0.287-0.64-0.64 c0-0.199-0.161-0.36-0.36-0.36S9.64,18.801,9.64,19c0,0.353-0.287,0.64-0.64,0.64S8.36,19.353,8.36,19c0-0.199-0.161-0.36-0.36-0.36 S7.64,18.801,7.64,19c0,0.353-0.287,0.64-0.64,0.64S6.36,19.353,6.36,19c0-0.199-0.161-0.36-0.36-0.36S5.64,18.801,5.64,19 c0,0.353-0.287,0.64-0.64,0.64S4.36,19.353,4.36,19V17z M4.36,25.64v-5.447C4.552,20.296,4.767,20.36,5,20.36 c0.395,0,0.751-0.17,1-0.439c0.497,0.539,1.503,0.539,2,0c0.497,0.539,1.503,0.539,2,0c0.497,0.539,1.503,0.539,2,0 c0.497,0.539,1.503,0.539,2,0c0.497,0.539,1.503,0.539,2,0c0.498,0.54,1.503,0.539,2,0c0.498,0.539,1.502,0.539,2,0 c0.498,0.539,1.502,0.539,2,0c0.498,0.539,1.502,0.539,2,0c0.498,0.539,1.502,0.539,2,0c0.249,0.27,0.604,0.439,1,0.439 c0.232,0,0.448-0.064,0.64-0.167v5.447C27.64,25.64,4.36,25.64,4.36,25.64z"></path> <rect id="_Transparent_Rectangle" style="fill:none;" width="32" height="32"></rect> </g></svg>
+                    </div>
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path d="M21.7605 15.92L15.3605 4.4C14.5005 2.85 13.3105 2 12.0005 2C10.6905 2 9.50047 2.85 8.64047 4.4L2.24047 15.92C1.43047 17.39 1.34047 18.8 1.99047 19.91C2.64047 21.02 3.92047 21.63 5.60047 21.63H18.4005C20.0805 21.63 21.3605 21.02 22.0105 19.91C22.6605 18.8 22.5705 17.38 21.7605 15.92ZM11.2505 9C11.2505 8.59 11.5905 8.25 12.0005 8.25C12.4105 8.25 12.7505 8.59 12.7505 9V14C12.7505 14.41 12.4105 14.75 12.0005 14.75C11.5905 14.75 11.2505 14.41 11.2505 14V9ZM12.7105 17.71C12.6605 17.75 12.6105 17.79 12.5605 17.83C12.5005 17.87 12.4405 17.9 12.3805 17.92C12.3205 17.95 12.2605 17.97 12.1905 17.98C12.1305 17.99 12.0605 18 12.0005 18C11.9405 18 11.8705 17.99 11.8005 17.98C11.7405 17.97 11.6805 17.95 11.6205 17.92C11.5605 17.9 11.5005 17.87 11.4405 17.83C11.3905 17.79 11.3405 17.75 11.2905 17.71C11.1105 17.52 11.0005 17.26 11.0005 17C11.0005 16.74 11.1105 16.48 11.2905 16.29C11.3405 16.25 11.3905 16.21 11.4405 16.17C11.5005 16.13 11.5605 16.1 11.6205 16.08C11.6805 16.05 11.7405 16.03 11.8005 16.02C11.9305 15.99 12.0705 15.99 12.1905 16.02C12.2605 16.03 12.3205 16.05 12.3805 16.08C12.4405 16.1 12.5005 16.13 12.5605 16.17C12.6105 16.21 12.6605 16.25 12.7105 16.29C12.8905 16.48 13.0005 16.74 13.0005 17C13.0005 17.26 12.8905 17.52 12.7105 17.71Z" fill="#C5A46D"></path> </g></svg>
+                    </div>
+
+                    <div class="order-time">
+                        <h2>Délai de commande:</h2>
+                        <h3>Au moins 7 jours à l'avance</h3>
+                        <p>(ex: pour le 21 octobre, commandez le 14 octobre)</p>
+                    </div>
+                </div>
+
+                <div class="details-btn">
+                    <a href="details.html" class="order-link">Voir les détails et personnaliser</a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="why-choose-us" id="why-choose-us">
+
+            <h2>Pourquoi nous choisir ?</h2>
+
+            <div class="features">
+                <div class="diamond-container">
+                    <div class="diamond">
+                        <svg fill="#A77D43" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" stroke="#A77D43" stroke-width="0.00032" color="rgb(167, 125, 67)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path d="M31.835 9.233l-4.371-8.358c-0.255-0.487-0.915-0.886-1.464-0.886h-10.060c-0.011-0.001-0.022-0.003-0.033-0.004-0.009 0-0.018 0.003-0.027 0.004h-9.88c-0.55 0-1.211 0.398-1.47 0.883l-4.359 8.197c-0.259 0.486-0.207 1.248 0.113 1.696l15.001 20.911c0.161 0.224 0.375 0.338 0.588 0.338 0.212 0 0.424-0.11 0.587-0.331l15.247-20.758c0.325-0.444 0.383-1.204 0.128-1.691zM29.449 8.988h-5.358l2.146-6.144zM17.979 1.99h6.436l-1.997 5.716zM20.882 8.988h-9.301l4.396-6.316zM9.809 8.034l-2.006-6.044h6.213zM21.273 10.988l-5.376 15.392-5.108-15.392h10.484zM13.654 25.971l-10.748-14.983h5.776zM23.392 10.988h5.787l-11.030 15.018zM5.89 2.575l2.128 6.413h-5.539z"></path> </g></svg>
+                    </div>
+                    <p>Créations personnalisées selon vos envies</p>
+                </div>
+
+                <div class="hat-container">
+                    <div class="hat">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path fill-rule="evenodd" clip-rule="evenodd" d="M7.25285 4.25547C8.09403 2.47951 9.90263 1.25 12 1.25C14.0974 1.25 15.906 2.47951 16.7471 4.25547C16.831 4.25184 16.9153 4.25 17 4.25C20.1756 4.25 22.75 6.82436 22.75 10C22.75 12.1806 21.5363 14.0762 19.75 15.0508L19.75 18.052C19.75 18.9505 19.7501 19.6997 19.6701 20.2945C19.5857 20.9223 19.4 21.4891 18.9445 21.9445C18.4891 22.4 17.9223 22.5857 17.2945 22.6701C16.6997 22.7501 15.9505 22.75 15.052 22.75H8.94801C8.04952 22.75 7.3003 22.7501 6.70552 22.6701C6.07773 22.5857 5.51093 22.4 5.05546 21.9445C4.59999 21.4891 4.41432 20.9223 4.32991 20.2945C4.24994 19.6997 4.24997 18.9505 4.25 18.052L4.25 15.0508C2.46371 14.0762 1.25 12.1806 1.25 10C1.25 6.82436 3.82436 4.25 7 4.25C7.08469 4.25 7.16899 4.25184 7.25285 4.25547ZM6.80262 5.7545C4.54704 5.85762 2.75 7.71895 2.75 10C2.75 11.7416 3.79769 13.2402 5.30028 13.8967C5.57345 14.016 5.75 14.2859 5.75 14.584V17.25H18.25L18.25 14.584C18.25 14.2859 18.4265 14.016 18.6997 13.8967C20.2023 13.2402 21.25 11.7416 21.25 10C21.25 7.71895 19.453 5.85761 17.1974 5.7545C17.2321 5.99825 17.25 6.24718 17.25 6.5V7C17.25 7.41421 16.9142 7.75 16.5 7.75C16.0858 7.75 15.75 7.41421 15.75 7V6.5C15.75 6.07715 15.6803 5.67212 15.5524 5.29486C15.0502 3.81402 13.6484 2.75 12 2.75C10.3516 2.75 8.94981 3.81402 8.44763 5.29486C8.3197 5.67212 8.25 6.07715 8.25 6.5V7C8.25 7.41421 7.91421 7.75 7.5 7.75C7.08579 7.75 6.75 7.41421 6.75 7V6.5C6.75 6.24717 6.76792 5.99825 6.80262 5.7545ZM18.2482 18.75H5.75181C5.75604 19.3194 5.77008 19.7491 5.81654 20.0946C5.87858 20.5561 5.9858 20.7536 6.11612 20.8839C6.24643 21.0142 6.44393 21.1214 6.90539 21.1835C7.38843 21.2484 8.03599 21.25 9 21.25H15C15.964 21.25 16.6116 21.2484 17.0946 21.1835C17.5561 21.1214 17.7536 21.0142 17.8839 20.8839C18.0142 20.7536 18.1214 20.5561 18.1835 20.0946C18.2299 19.7491 18.244 19.3194 18.2482 18.75Z" fill="#A77D43"></path> </g></svg>
+                    </div>
+                    <p>Fabrication artisanale avec passion</p>
+                </div>
+
+                <div class="leave-container">
+                    <div class="leave">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g transform="translate(12 12) rotate(0) scale(1 1) scale(1) translate(-12 -12)"><svg x="0" y="0" width="24" height="24" viewBox="0 0 469.333 469.333" preserveAspectRatio="xMidYMid meet"><path fill="#A77D43" d="M424.979 0C242.156 0 21.333 129.994 21.333 291.414c0 9.614.958 19.218 2.865 28.551a10.651 10.651 0 0 0 8.125 8.281 10.615 10.615 0 0 0 10.875-4.031C114.385 228.688 244.76 107.079 362.74 65.81c5.51-1.958 11.729 1.135 13.625 6.541a10.605 10.605 0 0 1-.458 8.135 10.556 10.556 0 0 1-6.094 5.437C250.219 127.765 116.01 254.645 45.24 358.37c-.047.069-.027.158-.072.227C24.236 389.19 0 430.637 0 458.667c0 5.896 4.771 10.666 10.667 10.666s10.667-4.771 10.667-10.666c0-15.32 12.207-42.933 33.145-75.554 4.573 5.858 9.406 11.524 14.803 16.921 31.813 31.811 68.365 47.946 108.625 47.946 161.427 0 291.427-220.813 291.427-403.628C469.333 19.895 449.438 0 424.979 0z"/></svg></g></svg>
+                    </div>
+                    <p>Ingrédients soigneusement sélectionnés</p>
+                </div>
+
+                <div class="heart-container">
+                    <div class="heart">
+                        <svg viewBox="0 -0.5 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns" fill="#000000" stroke="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <title>heart-like</title> <desc>Created with Sketch Beta.</desc> <defs> </defs> <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage"> <g id="Icon-Set" sketch:type="MSLayerGroup" transform="translate(-100.000000, -880.000000)" fill="#A77D43"> <path d="M128,893.682 L116,908 L104,893.623 C102.565,891.629 102,890.282 102,888.438 C102,884.999 104.455,881.904 108,881.875 C110.916,881.851 114.222,884.829 116,887.074 C117.731,884.908 121.084,881.875 124,881.875 C127.451,881.875 130,884.999 130,888.438 C130,890.282 129.553,891.729 128,893.682 L128,893.682 Z M124,880 C120.667,880 118.145,881.956 116,884 C113.957,881.831 111.333,880 108,880 C103.306,880 100,884.036 100,888.438 C100,890.799 100.967,892.499 102.026,894.097 L114.459,909.003 C115.854,910.48 116.118,910.48 117.513,909.003 L129.974,894.097 C131.22,892.499 132,890.799 132,888.438 C132,884.036 128.694,880 124,880 L124,880 Z" id="heart-like" sketch:type="MSShapeGroup"> </path> </g> </g> </g></svg>
+                    </div>
+                    <p>Une attention particulière aux détails</p>
+                </div>
+            </div>
+
+            <div class="delivery">
+                
+                <div class="image-container">
+                    <img src="./assets/pics/delivery-image.jpeg" alt="Boîte de livraison" loading="lazy">
+                </div>
+
+                <div class="livraison">
+                    <div class="truck">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path fill-rule="evenodd" clip-rule="evenodd" d="M3 3C1.34315 3 0 4.34315 0 6V15C0 16.3121 0.842366 17.4275 2.01581 17.8348C2.18436 19.6108 3.67994 21 5.5 21C7.26324 21 8.72194 19.6961 8.96456 18H15.0354C15.2781 19.6961 16.7368 21 18.5 21C20.3201 21 21.8156 19.6108 21.9842 17.8348C23.1576 17.4275 24 16.3121 24 15V10.7515C24 10.0248 23.7362 9.32283 23.2577 8.77596L20.8502 6.02449C20.2805 5.37344 19.4576 5 18.5925 5H16.8293C16.4175 3.83481 15.3062 3 14 3H3ZM4 17.4361V17.5639C4.03348 18.3634 4.69224 19.0013 5.5 19.0013C6.30776 19.0013 6.96652 18.3634 7 17.5639V17.4361C6.96652 16.6366 6.30776 15.9987 5.5 15.9987C4.69224 15.9987 4.03348 16.6366 4 17.4361ZM5.5 14C6.8962 14 8.10145 14.8175 8.66318 16H15.3368C15.8985 14.8175 17.1038 14 18.5 14C19.8245 14 20.9771 14.7357 21.5716 15.8207C21.8306 15.64 22 15.3398 22 15V11H17C15.8954 11 15 10.1046 15 9V6C15 5.44772 14.5523 5 14 5H3C2.44772 5 2 5.44772 2 6V15C2 15.3398 2.16945 15.64 2.42845 15.8207C3.02292 14.7357 4.17555 14 5.5 14ZM17 7V8C17 8.55229 17.4477 9 18 9H20.7962L19.345 7.34149C19.1552 7.12448 18.8808 7 18.5925 7H17ZM17 17.4361V17.5639C17.0335 18.3634 17.6922 19.0013 18.5 19.0013C19.3078 19.0013 19.9665 18.3634 20 17.5639V17.4361C19.9665 16.6366 19.3078 15.9987 18.5 15.9987C17.6922 15.9987 17.0335 16.6366 17 17.4361Z" fill="#A77D43"></path> </g></svg>
+                    </div>
+                    <div class="delivery-text">
+                        <h3>Livraison</h3>
+                        <p>À La Tour et Béni Douala, Tizi Ouzou</p>
+                    </div>
+                </div>
+
+                <div class="places-cards">
+
+                    <div class="card">
+                        <div class="place">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="#49382C" viewBox="0 0 24 24" stroke="#49382C" color="rgb(73, 56, 44)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path></g></svg>
+                            <div>
+                                <h3>La Tour</h3>
+                                <h4>Tizi Ouzou</h4>
+                            </div>
+                        </div>
+                        <div class="price">
+                            <p>Frais de livraison: 300 DA</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="place">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="#49382C" viewBox="0 0 24 24" stroke="#49382C" color="rgb(73, 56, 44)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path></g></svg>
+                            <div>
+                                <h3>Béni Douala</h3>
+                                <h4>Tizi Ouzou</h4>
+                            </div>
+                        </div>
+                        <div class="price">
+                            <p>Frais de livraison: 300 DA</p>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <div class="delivery-notice">
+                    <svg fill="#A77D43" viewBox="-6 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" stroke="#A77D43" stroke-width="0.00032" color="rgb(167, 125, 67)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <title>calendar</title> <path d="M0 10v14.875c0 0.813 0.688 1.5 1.531 1.5h17.25c0.844 0 1.531-0.688 1.531-1.5v-14.875c0-0.813-0.688-1.5-1.531-1.5h-1.75v-0.156c0-0.531-0.156-1.125-0.531-1.563-0.406-0.406-1.031-0.719-1.938-0.719-0.938 0-1.563 0.313-1.938 0.719-0.406 0.438-0.563 1.031-0.563 1.563v0.156h-3.813v-0.156c0-0.531-0.156-1.125-0.531-1.563-0.406-0.406-1.031-0.719-1.969-0.719-0.906 0-1.531 0.313-1.906 0.719-0.406 0.438-0.563 1.031-0.563 1.563v0.156h-1.75c-0.844 0-1.531 0.688-1.531 1.5zM2.063 24.344v-3.25h3.656v3.25h-3.656zM2.063 20.594v-3.25h3.656v3.25h-3.656zM2.063 16.844v-3.281h3.656v3.281h-3.656zM4.781 10.969v-2.625c0-0.5 0.313-0.75 0.969-0.75 0.688 0 1 0.25 1 0.75v2.625c0 0.5-0.313 0.75-1 0.75-0.656 0-0.969-0.25-0.969-0.75zM6.219 24.344v-3.25h3.688v3.25h-3.688zM6.219 20.594v-3.25h3.688v3.25h-3.688zM6.219 16.844v-3.281h3.688v3.281h-3.688zM10.406 24.344v-3.25h3.688v3.25h-3.688zM10.406 20.594v-3.25h3.688v3.25h-3.688zM10.406 16.844v-3.281h3.688v3.281h-3.688zM14.594 24.344v-3.25h3.656v3.25h-3.656zM14.594 20.594v-3.25h3.656v3.25h-3.656zM14.594 16.844v-3.281h3.656v3.281h-3.656zM13.563 10.969v-2.625c0-0.5 0.313-0.75 1-0.75 0.625 0 0.969 0.25 0.969 0.75v2.625c0 0.5-0.313 0.75-0.969 0.75-0.688 0-1-0.25-1-0.75z"></path> </g></svg>
+                    <p>Commande minimum 7 jours à l'avance requise</p>
+                </div>
+
+                <div class="delivery-buttom">
+                    <div>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#A77D43" color="rgb(167, 125, 67)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path d="M4 12.6111L8.92308 17.5L20 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                        <p>Commande via WhatsApp</p>
+                    </div>
+
+                    <div>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#A77D43" color="rgb(167, 125, 67)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path d="M4 12.6111L8.92308 17.5L20 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                        <p>Livraison rapide et sécurisée</p>
+                    </div>
+
+                    <div>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#A77D43" color="rgb(167, 125, 67)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path d="M4 12.6111L8.92308 17.5L20 6.5"  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                        <p>Gâteaux pour anniversaires, mariages et fêtes</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery" id="gallery">
+            <div class="gallery-til">
+                <h2>
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path fill-rule="evenodd" clip-rule="evenodd" d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z" fill="#A77D43"></path> <path d="M18 5C17.4477 5 17 5.44772 17 6C17 6.55228 17.4477 7 18 7C18.5523 7 19 6.55228 19 6C19 5.44772 18.5523 5 18 5Z" fill="#A77D43"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M1.65396 4.27606C1 5.55953 1 7.23969 1 10.6V13.4C1 16.7603 1 18.4405 1.65396 19.7239C2.2292 20.8529 3.14708 21.7708 4.27606 22.346C5.55953 23 7.23969 23 10.6 23H13.4C16.7603 23 18.4405 23 19.7239 22.346C20.8529 21.7708 21.7708 20.8529 22.346 19.7239C23 18.4405 23 16.7603 23 13.4V10.6C23 7.23969 23 5.55953 22.346 4.27606C21.7708 3.14708 20.8529 2.2292 19.7239 1.65396C18.4405 1 16.7603 1 13.4 1H10.6C7.23969 1 5.55953 1 4.27606 1.65396C3.14708 2.2292 2.2292 3.14708 1.65396 4.27606ZM13.4 3H10.6C8.88684 3 7.72225 3.00156 6.82208 3.0751C5.94524 3.14674 5.49684 3.27659 5.18404 3.43597C4.43139 3.81947 3.81947 4.43139 3.43597 5.18404C3.27659 5.49684 3.14674 5.94524 3.0751 6.82208C3.00156 7.72225 3 8.88684 3 10.6V13.4C3 15.1132 3.00156 16.2777 3.0751 17.1779C3.14674 18.0548 3.27659 18.5032 3.43597 18.816C3.81947 19.5686 4.43139 20.1805 5.18404 20.564C5.49684 20.7234 5.94524 20.8533 6.82208 20.9249C7.72225 20.9984 8.88684 21 10.6 21H13.4C15.1132 21 16.2777 20.9984 17.1779 20.9249C18.0548 20.8533 18.5032 20.7234 18.816 20.564C19.5686 20.1805 20.1805 19.5686 20.564 18.816C20.7234 18.5032 20.8533 18.0548 20.9249 17.1779C20.9984 16.2777 21 15.1132 21 13.4V10.6C21 8.88684 20.9984 7.72225 20.9249 6.82208C20.8533 5.94524 20.7234 5.49684 20.564 5.18404C20.1805 4.43139 19.5686 3.81947 18.816 3.43597C18.5032 3.27659 18.0548 3.14674 17.1779 3.0751C16.2777 3.00156 15.1132 3 13.4 3Z" fill="#A77D43"></path> </g></svg>
+                    Suivez-nous sur Instagram
+                </h2> 
+                <h3>Découvrez nos dernières créations</h3>
+            </div>
+
+            <div class="gallery-photos">
+                <div class="image">
+                    <img src="./assets/pics/gallery-01.png" alt="Gâteau simple" loading="lazy">
+                </div>
+
+                <div class="image">
+                    <img src="./assets/pics/gallery-02.png" alt="Gâteau personnalisé" loading="lazy">
+                </div>
+
+                <div class="image">
+                    <img src="./assets/pics/gallery-03.png" alt="Gâteau d'anniversaire" loading="lazy">
+                </div>
+
+                <div class="image">
+                    <img src="./assets/pics/gallery-04.png" alt="Gâteau de remise de diplôme" loading="lazy">
+                </div>
+
+                <div class="image">
+                    <img src="./assets/pics/gallery-05.png" alt="Gâteau romantique" loading="lazy">
+                </div>
+
+                <div class="image">
+                    <img src="./assets/pics/gallery-06.png" alt="Gâteau de mariage" loading="lazy">
+                </div>
+            </div>
+
+            <div class="gallery-buttons">
+                <button type="button" aria-expanded="false" aria-controls="more-cakes">Voir plus</button>
+                <a href="https://www.instagram.com/delicio_ines" target="_blank">Voir plus sur Instagram</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#" class="footer-logo">
+            <img src="./assets/pics/logo-image.png" alt="Délicio Ines Logo">
+        </a>
+
+        <ul class="footer-links">
+            <li><a href="#">Accueil</a></li>
+            <li><a href="#menu">Notre Menu</a></li>
+            <li><a href="#why-choose-us">Livraison</a></li>
+            <li><a href="https://www.instagram.com/delicio_ines" target="_blank">Instagram</a></li>
+        </ul>
+
+        <div class="socials">
+            <a href="https://www.instagram.com/delicio_ines" target="_blank" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><path fill-rule="evenodd" clip-rule="evenodd" d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z" fill="#A77D43"></path> <path d="M18 5C17.4477 5 17 5.44772 17 6C17 6.55228 17.4477 7 18 7C18.5523 7 19 6.55228 19 6C19 5.44772 18.5523 5 18 5Z" fill="#A77D43"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M1.65396 4.27606C1 5.55953 1 7.23969 1 10.6V13.4C1 16.7603 1 18.4405 1.65396 19.7239C2.2292 20.8529 3.14708 21.7708 4.27606 22.346C5.55953 23 7.23969 23 10.6 23H13.4C16.7603 23 18.4405 23 19.7239 22.346C20.8529 21.7708 21.7708 20.8529 22.346 19.7239C23 18.4405 23 16.7603 23 13.4V10.6C23 7.23969 23 5.55953 22.346 4.27606C21.7708 3.14708 20.8529 2.2292 19.7239 1.65396C18.4405 1 16.7603 1 13.4 1H10.6C7.23969 1 5.55953 1 4.27606 1.65396C3.14708 2.2292 2.2292 3.14708 1.65396 4.27606ZM13.4 3H10.6C8.88684 3 7.72225 3.00156 6.82208 3.0751C5.94524 3.14674 5.49684 3.27659 5.18404 3.43597C4.43139 3.81947 3.81947 4.43139 3.43597 5.18404C3.27659 5.49684 3.14674 5.94524 3.0751 6.82208C3.00156 7.72225 3 8.88684 3 10.6V13.4C3 15.1132 3.00156 16.2777 3.0751 17.1779C3.14674 18.0548 3.27659 18.5032 3.43597 18.816C3.81947 19.5686 4.43139 20.1805 5.18404 20.564C5.49684 20.7234 5.94524 20.8533 6.82208 20.9249C7.72225 20.9984 8.88684 21 10.6 21H13.4C15.1132 21 16.2777 20.9984 17.1779 20.9249C18.0548 20.8533 18.5032 20.7234 18.816 20.564C19.5686 20.1805 20.1805 19.5686 20.564 18.816C20.7234 18.5032 20.8533 18.0548 20.9249 17.1779C20.9984 16.2777 21 15.1132 21 13.4V10.6C21 8.88684 20.9984 7.72225 20.9249 6.82208C20.8533 5.94524 20.7234 5.49684 20.564 5.18404C20.1805 4.43139 19.5686 3.81947 18.816 3.43597C18.5032 3.27659 18.0548 3.14674 17.1779 3.0751C16.2777 3.00156 15.1132 3 13.4 3Z" fill="#A77D43"></path> </g></svg>
+            </a>
+            
+            <a href="https://www.tiktok.com/@delicio.ines" target="_blank" aria-label="TikTok">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle; fill: currentcolor; overflow: hidden;" version="1.1" viewBox="0 0 1024 1024" fill="#A77D43" stroke="#A77D43" color="rgb(167, 125, 67)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M530.014 112.667c43.666-0.667 86.997-0.334 130.328-0.667 2.667 51 21 102.999 58.33 138.998 37.332 37 89.997 54 141.328 59.666v134.332c-47.998-1.667-96.33-11.667-139.994-32.333-19-8.667-36.665-19.667-53.998-31-0.333 97.332 0.334 194.665-0.666 291.663-2.667 46.666-18 93-44.998 131.332-43.665 64-119.328 105.665-196.992 106.999-47.664 2.666-95.329-10.334-135.994-34.333-67.33-39.666-114.662-112.332-121.661-190.331-0.667-16.667-1-33.333-0.334-49.666 6-63.333 37.332-123.999 85.997-165.332 55.33-47.999 132.66-70.999 204.99-57.332 0.667 49.333-1.332 98.665-1.332 147.998-33-10.667-71.664-7.667-100.663 12.333-20.999 13.667-36.998 34.666-45.331 58.333-7 17-5 35.666-4.667 53.666 8 54.666 60.664 100.665 116.662 95.665 37.332-0.333 72.997-22 92.33-53.666 6.332-11 13.332-22.333 13.665-35.333 3.334-59.666 2-118.998 2.334-178.664 0.333-134.332-0.334-268.33 0.666-402.328"></path></g></svg>
+            </a>
+
+        </div>
+
+        <div class="droit">
+            <p>© <span id="year"></span> Délicio Ines. Tous droits réservés.</p>
+        </div>
+
+        <script>
+            document.querySelector('#year').textContent = new Date().getFullYear();
+        </script>
+
+    </footer>
+
 
 </body>
 </html>
