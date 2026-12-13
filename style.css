@@ -28,7 +28,7 @@ img {
 svg {
     display: block;
     width: 2rem;
-    height: 2rem;
+    height: auto;
 }
 
 a {
@@ -126,10 +126,15 @@ header.nav-only{
     transform: translateY(calc(-1 * var(--stripe-h)));
 }
 
-/* body styling */
+/* body & main styling */
 body{
     background-color: var(--color-secondary);
     color: var(--color-accent-dark);
+}
+
+main{
+    max-width: 30rem;
+    margin-inline: auto;
 }
 
 /* stripe styling */
@@ -220,7 +225,7 @@ p{
     border-radius: 9rem;
     font-size: .7rem;
     color: var(--color-white);
-    font-weight: 300;
+    font-weight: 400;
 }
 
 .hero-description a:hover{
@@ -275,6 +280,7 @@ p{
     color: var(--color-accent-dark);
     font-size: 1.7rem;
     font-weight: 700;
+    text-align: center;
 }
 
 .sections-titles::before,
@@ -497,17 +503,14 @@ fieldset legend{
     font-weight: 400;
 }
 
-.details-btn {
-}
-
 .details-btn a{
     font-size: .7rem;
-    font-weight: 300;
+    font-weight: 400;
     background-color: var(--color-accent);
     color: var(--color-white);
-    padding-block: .2rem;
+    padding: .4rem;
     border-radius: 5rem;
-    width: 18rem;
+    width: 14rem;
     display: block;
     text-align: center;
     margin-top: 1rem;
@@ -521,6 +524,299 @@ fieldset legend{
     background-color: var(--color-accent-dark);
 }
 
+.details-btn a:active{
+    transform: scale(.95);
+}
+
 .details-btn svg{
     width: 1rem;
+}
+
+/* why choose us styling */
+.features{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+    padding: .7rem;
+}
+
+.features >div {
+    display: flex;
+    gap: .3rem;
+    align-items: center;
+
+}
+
+.features div img{
+    width: 3rem;
+    flex-shrink: 0;
+}
+
+.features div p{
+    font-size: .6rem;
+    font-weight: 500;
+}
+
+.delivery{
+    background-color: var(--menu-bg);
+    margin-inline: 1rem;
+    box-shadow: 0px 0px 20px var(--color-accent-light);
+    border-radius: .4rem;
+    padding: 2rem 1rem 1rem;
+}
+
+.delivery .image-container{
+    border-radius: .8rem;
+    margin-inline: auto;
+    margin: -2rem -1rem;
+}
+
+.delivery .image-container img{
+    width: 100%;
+    border-radius: .8rem .8rem 0 0;
+    display: block;
+}
+
+.livraison{
+    margin-top: 3rem;
+    display: flex;
+    gap: .5rem;
+}
+
+.livraison svg{
+    width: 2rem;
+}
+
+.delivery svg path{
+    fill: var(--color-accent);
+}
+
+.delivery h3{
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.delivery p{
+    font-size: .6rem;
+    font-weight: 400;
+}
+
+.places-cards{
+    display: flex;
+    gap: .5rem;
+    margin-top: .5rem;
+}
+
+.places-cards .card{
+    background-color: var(--color-secondary);
+    border: 1px solid var(--great-vibes-color);
+    border-radius: .5rem;
+    padding: .5rem;
+    width: 100%;
+}
+
+.places-cards .card .place{
+    display: flex;
+    gap: .5rem;
+    margin-bottom: .3rem;
+}
+
+.places-cards .card .place svg{
+    width: 1.3rem;
+}
+
+.places-cards .card .place h3{
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.places-cards .card .price p{
+    font-size: .6rem;
+    background-color: var(--color-accent-light);
+    padding: .1rem .4rem ;
+    border-radius: .4rem;
+    width: fit-content;
+}
+
+.delivery-notice{
+    display: flex;
+    gap: .5rem;
+    background-color: var(--color-accent-light);
+    padding: .3rem .6rem;
+    border-radius: .5rem;
+    margin-block: .5rem;
+}
+
+.delivery-notice h3{
+    font-size: .6rem;
+    font-weight: 500;
+}
+
+.delivery-notice p{
+    font-size: .5rem;
+}
+
+.delivery-buttom div{
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+}
+
+.delivery-buttom div svg{
+    width: 1.2rem;
+}
+
+.delivery-buttom div svg path{
+    fill: transparent;
+    stroke: var(--color-accent);
+}
+
+/* start gallery styling */
+.gallery .gallery-title {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.gallery .gallery-title h3{
+    font-size: .8rem;
+    font-weight: 400;
+}
+
+.gallery-photos{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: .5rem;
+}
+
+.gallery-photos img{
+    width: 100%;
+    border-radius: .4rem;
+}
+
+.gallery-buttons{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    margin-block: .8rem;
+}
+
+.gallery-buttons button{
+    background-color: var(--color-accent-light);
+    border: 1px solid var(--great-vibes-color);
+    border-radius: 4rem; 
+    width:14rem;
+    font-size: .7rem;
+    padding: .4rem;
+    color: var(--color-accent-dark);
+    font-weight: 400;
+}
+
+.gallery-buttons button:hover{
+    background-color: var(--color-accent-dark);
+    border: 1px solid var(--color-accent);
+    color: var(--color-white);
+}
+
+.gallery-buttons a{
+    background-color: var(--color-accent);
+    border-radius: 4rem; 
+    width:14rem;
+    color: var(--color-white);
+    display: grid;
+    justify-content: center;
+    font-size: .7rem;
+    padding: .4rem;
+    font-weight: 400;
+}
+
+.gallery-buttons a:hover{
+    background-color: var(--color-accent-dark);
+}
+
+.gallery-buttons a:active,
+.gallery-buttons button:active{
+    transform: scale(.95);
+}
+
+/* start footer styling */
+footer{
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    background-color: var(--navbar-bg);
+    border-top: 2px solid var(--great-vibes-color);
+    padding-top: 1rem;   
+}
+
+footer a img{
+    border-radius: .4rem;
+    padding: .4rem;
+}
+
+footer a img{
+    width: 12rem;
+}
+
+footer ul{
+    display: grid;
+    justify-items: center;
+}
+
+footer ul a{
+    font-size: .8rem;
+    font-weight: 400;
+    position: relative;
+}
+
+
+footer a::after {
+content: '';
+position: absolute;
+left: 0;
+bottom: -2px;
+width: 0;
+height: 1px;
+background-color: var(--color-accent);
+transition: width 0.3s ease;
+border-bottom: 1px solid var(--color-accent);
+}
+
+footer a:hover.active,
+footer a:hover::after {
+width: 100%;
+}
+
+footer .socials {
+    display: flex;
+    gap: 3.rem;
+}
+
+footer .socials a{
+    padding: .3rem;
+    border-radius: .4rem;
+}
+
+footer .socials a:hover{
+    background-color: var(--color-accent-light);
+}
+
+footer .socials a svg {
+    width: 1.6rem;
+}
+
+footer .socials a svg path{
+    fill: var(--color-accent);
+}
+
+footer .droits{
+    background-color: var(--color-accent);
+    width: 100%;
+}
+
+footer .droits p{
+    color: var(--color-white);
+    padding: .6rem;
+    font-weight: 400;
+    text-align: center;
 }
