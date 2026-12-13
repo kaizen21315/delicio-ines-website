@@ -193,6 +193,78 @@ nav button svg{
     width: 1.5rem;
 }
 
+/* hamburger menu */
+nav{
+    position: relative;
+}
+
+.nav-links{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--navbar-bg);
+    border-bottom: 2px solid var(--great-vibes-color);
+    box-shadow: 0 10px 20px var(--color-accent-light);
+    padding: .5rem 1rem 1rem;
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-.5rem);
+    transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+
+.nav-links.open{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-links li + li{
+    border-top: 1px solid var(--color-accent-light);
+}
+
+.nav-links a{
+    display: block;
+    padding: .7rem;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-accent-dark);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible{
+    background-color: var(--color-accent-light);
+    border-radius: .4rem;
+}
+
+/* hamburger turns into an X */
+.menu-toggle path{
+    transform-origin: 12px 12px;
+    transition: transform .25s ease, opacity .25s ease;
+}
+
+.menu-toggle[aria-expanded="true"] path:nth-of-type(1){
+    opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] path:nth-of-type(2){
+    transform: rotate(45deg) translateY(8px);
+}
+
+.menu-toggle[aria-expanded="true"] path:nth-of-type(3){
+    transform: rotate(-45deg) translateY(-8px);
+}
+
+@media (prefers-reduced-motion: reduce){
+    .nav-links,
+    .menu-toggle path{
+        transition: none;
+    }
+}
+
 /* hero styling  */
 .hero{
     padding-top: 7rem;

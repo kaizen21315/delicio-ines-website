@@ -26,3 +26,38 @@ window.addEventListener('scroll', () => {
 
     lastY = y;
 }, { passive: true });
+
+// 3. Hamburger menu
+const menuButton = nav.querySelector('.menu-toggle');
+const navLinks = nav.querySelector('.nav-links');
+
+function setMenu(open) {
+    menuButton.setAttribute('aria-expanded', open);
+    menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    navLinks.classList.toggle('open', open);
+}
+
+menuButton.addEventListener('click', () => {
+    setMenu(!navLinks.classList.contains('open'));
+});
+
+// close after choosing a link
+navLinks.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setMenu(false);
+});
+
+// close when clicking outside
+document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target)) setMenu(false);
+});
+
+// close with Escape
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        setMenu(false);
+        menuButton.focus();
+    }
+});
+
+// close on scroll, so it doesn't stay open while the header hides
+window.addEventListener('scroll', () => setMenu(false), { passive: true });
