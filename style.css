@@ -65,8 +65,10 @@ h6 {
 
     /* COLORS */
     --navbar-bg: #FFF8F0;
+    --menu-bg: #fff9ef;
+
     --color-secondary: #fbf8f4;
-    --color-accent-light: #c42835;
+    --color-accent-light: #f4e4e2;
     --color-accent: #8e1b24;
     --color-accent-dark: #70171e;
 
@@ -75,7 +77,7 @@ h6 {
     --color-muted: #8A7766;
 
     --color-white: #FFFEFC;
-    --color-border: #c7b7a0;
+    --great-vibes-color: #c7b7a0;
 }
 
 /* fonts */
@@ -96,6 +98,8 @@ h6 {
   font-family: "Great Vibes", cursive;
   font-weight: 400;
   font-style: normal;
+  color: var(--great-vibes-color);
+  font-weight: 500;
 }
 
 .sans-serif{
@@ -125,6 +129,7 @@ header.nav-only{
 /* body styling */
 body{
     background-color: var(--color-secondary);
+    color: var(--color-accent-dark);
 }
 
 /* stripe styling */
@@ -202,11 +207,6 @@ h1{
     color: var(--color-accent-dark);
 }
 
-.hero-description h2{
-    font-weight: 500;
-    color: var(--color-border);
-}
-
 p{
     line-height: 1.2;
     font-size: .8rem;
@@ -233,8 +233,294 @@ p{
 
 .hero-image {
     margin-top: 1rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-bottom: 2px solid var(--color-accent-dark);
 }
 
 .hero-image img{
     width: 100%;
+}
+
+.hero-image svg{
+    position: absolute;
+    bottom: calc(-1.5rem - 1px);   /* half the circle + half the line */
+    width: 3rem;
+    height: 3rem;
+    padding: .5rem;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background:
+        linear-gradient(var(--color-secondary), var(--color-secondary)) padding-box,
+        linear-gradient(var(--color-accent-dark) 50%, transparent 50%) border-box;
+}
+
+/* menu styling */
+.menu{
+    margin-top: 1rem;
+}
+
+.menu-title{
+    text-align: center;
+}
+
+.sections-titles{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    padding-inline: 1rem;
+    color: var(--color-accent-dark);
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+.sections-titles::before,
+.sections-titles::after{
+    content: "";
+    flex: 0 1 4rem;    /* 4rem long, shrinks on small screens */
+    height: 1.5px;
+    background-color: var(--color-accent-dark);
+}
+
+.sections-titles::before{
+    background: linear-gradient(to left, var(--color-accent-dark), transparent);
+}
+
+.sections-titles::after{
+    background: linear-gradient(to right, var(--color-accent-dark), transparent);
+}
+
+.menu-title p{
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.menu-items{
+    margin-top: 1.5rem;
+    margin: 1.5rem 0 0;
+    background-color: var(--menu-bg);
+    padding: 1.5rem .8rem;
+    display: grid;
+    justify-items: center;
+    border-radius: .8rem;
+}
+
+fieldset{
+    border: none;
+    width: 100%;
+}
+
+.shapes{
+    margin-bottom: 1rem;
+}
+
+fieldset legend{
+    font-weight: 600;
+    font-size: .8rem;
+    text-align: center;
+    margin-bottom: .7rem;
+}
+
+.shapes-list{
+    display: flex;
+    gap: 5%;
+}
+
+.shapes-list label{
+    width: calc(90%/3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    border: 2px solid var(--great-vibes-color);   /* reserves the space, so nothing jumps */
+    border-radius: .75rem;
+    padding-block: .5rem;
+    background-color: var(--color-secondary);
+}
+
+.shapes-list input{
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.shapes-list svg{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    visibility: hidden;
+}
+
+.shapes-list svg path{
+    fill: var(--color-accent-dark);
+}
+
+.shapes-list input:checked ~ svg{
+    visibility: visible;
+}
+
+.shapes-list img{
+    width: 6rem;
+}
+
+.shapes-list label:has(input:focus-visible){
+    outline: 2px solid var(--color-accent);
+}
+
+.shapes-list label:has(input:checked){
+    border-color: var(--color-accent-dark);
+    background-color: var(--menu-bg);
+}
+
+.shapes .shapes-list span{
+    font-weight: 400;
+    font-size: .6rem;
+}
+
+.shapes::after{
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--great-vibes-color) 30%, var(--great-vibes-color) 70%, transparent);
+    margin-top: 1rem;
+}
+
+.sizes .size-options{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center; 
+    gap: .5rem;
+}
+
+.sizes .size-options label{
+    position: relative;
+    background-color: var(--color-secondary);
+    border: 1px solid var(--great-vibes-color);
+    width: 100%;
+    border-radius: 3rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    padding: .3rem 0;
+    transition: background-color .3s ease, color .3s ease, transform .2s ease;
+}
+
+.sizes .size-options label:hover{
+    transform: translateY(-2px);
+}
+
+.sizes .size-options label:active{
+    transform: scale(.96);
+}
+
+.sizes .size-options label input{
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sizes .size-options label:has(input:checked){
+    background-color: var(--color-accent);
+    color: white;
+    animation: pop .3s ease;
+}
+
+@keyframes pop{
+    0%{
+        scale: 1;
+    }
+    50%{
+        scale: 1.06;
+    }
+    100%{
+        scale: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .sizes .size-options label{
+        transition: none;
+    }
+
+    .sizes .size-options label:has(input:checked){
+        animation: none;
+    }
+}
+
+.sizes .size-options label:has(input:focus-visible){
+    outline: 2px solid black;
+    outline-offset: 2px;
+}
+
+.sizes .size-options label span{
+    font-size: .6rem;
+    font-weight: 400;
+}
+
+.important-notice .cake-icon{
+    display: none;
+}
+
+.order-info{
+    display: flex;
+    gap: .5rem;
+    background-color: var(--color-accent-light);
+    border: 1px solid var(--color-accent);
+    border-radius: .5rem;
+    padding: .7rem;
+    margin-top: 1rem;
+}
+
+.order-info .icon svg{
+    width: 1.4rem;
+    height: 1.6rem;
+}
+
+.order-info .icon svg path{
+    fill: var(--color-accent);
+}
+
+.order-info .order-time h2{
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+.order-info .order-time p{
+    font-size: .6rem;
+    font-weight: 400;
+}
+
+.details-btn {
+}
+
+.details-btn a{
+    font-size: .7rem;
+    font-weight: 300;
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    padding-block: .2rem;
+    border-radius: 5rem;
+    width: 18rem;
+    display: block;
+    text-align: center;
+    margin-top: 1rem;
+    display: flex;
+    gap: .4rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.details-btn a:hover{
+    background-color: var(--color-accent-dark);
+}
+
+.details-btn svg{
+    width: 1rem;
 }
