@@ -168,7 +168,7 @@ nav{
     justify-content: space-between;
     padding: .5rem .8rem;
     background-color: var(--color-white);
-    box-shadow: 2px 2px 20px var(--color-border);
+    box-shadow: 2px 2px 20px var(--color-accent-light);
 }
 
 nav a img{
@@ -686,6 +686,7 @@ fieldset legend{
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: .5rem;
+    padding-inline: 1rem;
 }
 
 .gallery-photos img{
@@ -747,6 +748,7 @@ footer{
     background-color: var(--navbar-bg);
     border-top: 2px solid var(--great-vibes-color);
     padding-top: 1rem;   
+    margin-top: 5rem;
 }
 
 footer a img{
@@ -789,7 +791,7 @@ width: 100%;
 
 footer .socials {
     display: flex;
-    gap: 3.rem;
+    gap: .3rem;
 }
 
 footer .socials a{
@@ -819,4 +821,8 @@ footer .droits p{
     padding: .6rem;
     font-weight: 400;
     text-align: center;
+}
+
+header:focus-within{
+    transform: none;
 }
