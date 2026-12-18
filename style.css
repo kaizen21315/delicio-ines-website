@@ -208,7 +208,6 @@ nav{
     box-shadow: 0 10px 20px var(--color-accent-light);
     padding: .5rem 1rem 1rem;
     text-align: center;
-
     opacity: 0;
     visibility: hidden;
     transform: translateY(-.5rem);
@@ -414,7 +413,7 @@ fieldset legend{
     align-items: center;
     position: relative;
     cursor: pointer;
-    border: 2px solid var(--great-vibes-color);   /* reserves the space, so nothing jumps */
+    border: 2px solid var(--great-vibes-color);
     border-radius: .75rem;
     padding-block: .5rem;
     background-color: var(--color-secondary);
@@ -575,7 +574,7 @@ fieldset legend{
     font-weight: 400;
 }
 
-.details-btn a{
+.details-btn button{
     font-size: .7rem;
     font-weight: 400;
     background-color: var(--color-accent);
@@ -590,6 +589,22 @@ fieldset legend{
     gap: .4rem;
     align-items: center;
     justify-content: center;
+    transition: all .3s ease;
+}
+
+.order-link {
+    font: inherit;
+    border: none;
+    cursor: pointer;
+}
+
+.details-btn button:hover{
+    background-color: var(--color-accent-dark);
+    transform: scale(0.9);
+}
+
+.details-btn button:active{
+    background-color: var(--color-accent);
 }
 
 .details-btn a:hover{
