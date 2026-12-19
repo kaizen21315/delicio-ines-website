@@ -1,19 +1,41 @@
-/* ---------- settings ---------- */
-const LAYER_EXTRA = 250;      // DA added for each layer that has a garniture
-const DEPOSIT_RATE = 0.5;     // 50% deposit
-const MIN_DAYS = 7;           // minimum days before the event
+/*  settings  */
+const LAYER_EXTRA = 250;
+const DEPOSIT_RATE = 0.5;
+const MIN_DAYS = 7;           
 
 
-/* ---------- product info (from the URL, with defaults) ---------- */
-// Example link from the menu page:
-// details.html?forme=Rond&size=7%20cm%20(2%20%C3%A0%203%20parts)&price=1000
+/*  product info (from the URL, with defaults) */
+
 const params = new URLSearchParams(window.location.search);
 
-const forme = params.get('forme') || 'Rond';
-const size = params.get('size') || '7 cm (2 à 3 parts)';
-const basePrice = Number(params.get('price')) || 1000;
+const SHAPES = {
+    rond: 'Rond',
+    rectangulaire: 'Rectangulaire',
+    carre: 'Carré'
+};
 
-const shortSize = size.split(' (')[0];   // "7 cm (2 à 3 parts)" -> "7 cm"
+const SIZES = {
+    7:  { label: '7 cm (2 à 3 parts)',    price: 1000 },
+    12: { label: '12 cm (5 à 7 parts)',   price: 2000 },
+    16: { label: '16 cm (11 à 13 parts)', price: 3000 },
+    21: { label: '21 cm (15 à 18 parts)', price: 4500 },
+    26: { label: '26 cm (21 à 23 parts)', price: 6000 },
+    31: { label: '31 cm (26 à 28 parts)', price: 7500 }
+};
+/* ---------- current choice (shape + size) ---------- */
+let shapeKey = SHAPES[params.get('shape')] ? params.get('shape') : 'rond';
+let sizeKey = SIZES[params.get('size')] ? params.get('size') : '7';
+
+let forme, size, basePrice, shortSize;
+
+function readChoice() {
+    forme = SHAPES[shapeKey];
+    size = SIZES[sizeKey].label;
+    basePrice = SIZES[sizeKey].price;
+    shortSize = size.split(' (')[0];
+}
+
+readChoice();
 
 
 /* ---------- elements ---------- */
@@ -32,15 +54,19 @@ const dateError = document.getElementById('date-error');
 const editBtn = document.querySelector('.edit-btn');
 const deliveryBtn = document.querySelector('.delivery-button');
 
+const editDialog = document.getElementById('edit-dialog');
+const shapeOptions = document.getElementById('shape-options');
+const sizeOptions = document.getElementById('size-options');
+const applyBtn = document.getElementById('dialog-apply');
+const cancelBtn = document.getElementById('dialog-cancel');
+
 
 /* ---------- helpers ---------- */
 function formatDA(amount) {
-    // 1250 -> "1 250 DA"
     return amount.toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ') + ' DA';
 }
 
 function toInputDate(date) {
-    // local date -> "YYYY-MM-DD" (toISOString() would shift the day in some timezones)
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
@@ -54,14 +80,71 @@ function getLayer(name) {
         return { label: null, extra: 0 };
     }
 
-    // <span>Noix + Chocolat tartiné <small>+250 DA</small></span>
-    // the first child of the span is the text without the price
     const label = checked.nextElementSibling.firstChild.textContent.trim();
     return { label, extra: LAYER_EXTRA };
 }
 
+// builds the radio cards inside the dialog from SHAPES / SIZES
+function buildOptions(container, name, items, selectedKey) {
+    container.innerHTML = '';
 
-/* ---------- price calculation ---------- */
+    Object.entries(items).forEach(([key, item]) => {
+        const isShape = typeof item === 'string';
+
+        const label = document.createElement('label');
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = name;
+        input.value = key;
+        input.checked = key === selectedKey;
+
+        const span = document.createElement('span');
+        span.textContent = isShape ? item : item.label;
+
+        if (!isShape && item.price > 0) {
+            const small = document.createElement('small');
+            small.textContent = formatDA(item.price);
+            span.append(' ', small);
+        }
+
+        label.append(input, span);
+        container.append(label);
+    });
+}
+
+// closes the dialog with an animation
+function closeDialog() {
+    if (!editDialog.open || editDialog.classList.contains('closing')) return;
+
+    // no animation for people who turned it off
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        editDialog.close();
+        return;
+    }
+
+    editDialog.classList.add('closing');
+
+    editDialog.addEventListener('animationend', () => {
+        editDialog.classList.remove('closing');
+        editDialog.close();
+    }, { once: true });
+}
+
+// restarts the fade-in on an element
+function bump(el) {
+    el.classList.remove('bump');
+    void el.offsetWidth;   // forces the browser to restart the animation
+    el.classList.add('bump');
+}
+
+/* ---------- display ---------- */
+function renderChoice() {
+    formeEl.textContent = forme;
+    sizeEl.textContent = size;
+    startingPriceEl.textContent = formatDA(basePrice);
+}
+
 function updateSummary() {
     const layer1 = getLayer('couche1');
     const layer2 = getLayer('couche2');
@@ -88,9 +171,7 @@ function updateSummary() {
 
 
 /* ---------- init ---------- */
-formeEl.textContent = forme;
-sizeEl.textContent = size;
-startingPriceEl.textContent = formatDA(basePrice);
+renderChoice();
 
 // earliest date = today + 7 days
 const minDate = new Date();
@@ -101,7 +182,8 @@ updateSummary();
 
 
 /* ---------- events ---------- */
-document.querySelectorAll('input[type="radio"]').forEach((radio) => {
+// only the layer radios (not the ones inside the dialog)
+document.querySelectorAll('.choices input[type="radio"]').forEach((radio) => {
     radio.addEventListener('change', updateSummary);
 });
 
@@ -110,12 +192,48 @@ dateInput.addEventListener('input', () => {
     dateError.hidden = true;
 });
 
+/* pen button: open the dialog with the current choice selected */
 editBtn.addEventListener('click', () => {
-    if (window.history.length > 1) {
-        window.history.back();
-    } else {
-        window.location.href = 'index.html';
+    buildOptions(shapeOptions, 'edit-shape', SHAPES, shapeKey);
+    buildOptions(sizeOptions, 'edit-size', SIZES, sizeKey);
+    editDialog.showModal();
+});
+
+cancelBtn.addEventListener('click', closeDialog);
+
+// Escape key: use our animated close instead of the instant one
+editDialog.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    closeDialog();
+});
+
+// click on the dark backdrop closes it
+editDialog.addEventListener('click', (e) => {
+    if (e.target === editDialog) {
+        closeDialog();
     }
+});
+
+applyBtn.addEventListener('click', () => {
+    const newShape = editDialog.querySelector('input[name="edit-shape"]:checked');
+    const newSize = editDialog.querySelector('input[name="edit-size"]:checked');
+
+    if (newShape) shapeKey = newShape.value;
+    if (newSize) sizeKey = newSize.value;
+
+    readChoice();
+    renderChoice();
+    updateSummary();
+
+    [formeEl, sizeEl, startingPriceEl, totalPriceEl, depositPriceEl].forEach(bump);
+
+    // keep the choice if the page is refreshed
+    const url = new URL(window.location.href);
+    url.searchParams.set('shape', shapeKey);
+    url.searchParams.set('size', sizeKey);
+    window.history.replaceState(null, '', url);
+
+    closeDialog();
 });
 
 deliveryBtn.addEventListener('click', () => {

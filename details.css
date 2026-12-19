@@ -141,6 +141,7 @@ nav{
 
 nav svg{
     width: 1.5rem;
+    transform:rotate(180deg);
 }
 
 nav img{
@@ -397,12 +398,12 @@ label.simple:has(input:focus-visible){
 
 .infos input[type="text"],
 .infos input[type="date"]{
-    width: 100%;
+    width: 19rem;
     padding: .6rem .7rem;
     border: 1px solid var(--great-vibes-color);
     border-radius: .4rem;
     background-color: var(--color-white);
-    font-size: .8rem;
+    font-size: 1rem;
     color: var(--color-dark);
 }
 
@@ -526,4 +527,145 @@ label.simple:has(input:focus-visible){
 
 .delivery-button:active{
     transform: scale(.95);
+}
+
+/* ---------- edit dialog (change shape / size) ---------- */
+
+body:has(dialog[open]){
+    overflow: hidden;
+}
+
+.edit-dialog{
+    width: min(92vw, 26rem);
+    margin: auto;            /* the global reset removes the default centering */
+    padding: 0;
+    border: 1px solid var(--great-vibes-color);
+    border-radius: .6rem;
+    background-color: var(--menu-bg);
+    color: var(--color-dark);
+    overflow: hidden;
+}
+
+.edit-dialog::backdrop{
+    background-color: rgba(73, 56, 44, .55);
+}
+
+.dialog-box{
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+}
+
+.dialog-body{
+    padding: 1rem .8rem .4rem;
+    overflow-y: auto;
+}
+
+.dialog-body h2{
+    margin-bottom: .8rem;
+    font-size: 1rem;
+    color: var(--color-accent-dark);
+}
+
+.dialog-actions{
+    display: flex;
+    gap: .6rem;
+    padding: .7rem .8rem calc(.7rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--great-vibes-color);
+    background-color: var(--color-secondary);
+}
+
+.dialog-actions button{
+    flex: 1;
+    padding: .7rem 1rem;
+    border-radius: .4rem;
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+.dialog-cancel{
+    border: 1px solid var(--great-vibes-color);
+    background-color: var(--color-white);
+    color: var(--color-dark);
+}
+
+.dialog-apply{
+    background-color: var(--color-accent);
+    color: var(--color-white);
+}
+
+.dialog-apply:hover{
+    background-color: var(--color-accent-dark);
+}
+
+.dialog-actions button:active{
+    transform: scale(.95);
+}
+
+/* ---------- animations ---------- */
+
+.edit-dialog[open]{
+    animation: dialog-in .25s ease-out;
+}
+
+.edit-dialog[open]::backdrop{
+    animation: backdrop-in .25s ease-out;
+}
+
+/* must stay AFTER the [open] rules so it wins */
+.edit-dialog.closing{
+    animation: dialog-out .2s ease-in forwards;
+}
+
+.edit-dialog.closing::backdrop{
+    animation: backdrop-out .2s ease-in forwards;
+}
+
+@keyframes dialog-in{
+    from{ opacity: 0; transform: translateY(1.5rem) scale(.96); }
+    to{ opacity: 1; transform: none; }
+}
+
+@keyframes dialog-out{
+    from{ opacity: 1; transform: none; }
+    to{ opacity: 0; transform: translateY(1rem) scale(.97); }
+}
+
+@keyframes backdrop-in{
+    from{ opacity: 0; }
+    to{ opacity: 1; }
+}
+
+@keyframes backdrop-out{
+    from{ opacity: 1; }
+    to{ opacity: 0; }
+}
+
+.bump{
+    animation: bump .45s ease-out;
+}
+
+@keyframes bump{
+    from{ opacity: .15; }
+    to{ opacity: 1; }
+}
+
+.reminder svg{
+    transition: transform .2s;
+}
+
+.edit-btn:hover svg{
+    transform: rotate(-12deg);
+}
+
+@media (prefers-reduced-motion: reduce){
+    .edit-dialog[open],
+    .edit-dialog[open]::backdrop,
+    .bump{
+        animation: none;
+    }
+
+    .reminder svg{
+        transition: none;
+    }
 }

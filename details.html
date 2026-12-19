@@ -40,7 +40,7 @@
 
         <nav>
             <a href="index.html" class="back-button">
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle; fill: currentcolor; overflow: hidden;" version="1.1" viewBox="0 0 1024 1024" fill="#000000" transform="rotate(180)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M810.624 473.6a38.4 38.4 0 1 1 0 76.8H213.312a38.4 38.4 0 1 1 0-76.8h597.312z" fill="#8e1b24"></path><path d="M783.552 484.864a38.336 38.336 0 1 1 54.272 54.272l-256 256a38.336 38.336 0 1 1-54.272-54.272l256-256z" fill="#8e1b24"></path><path d="M527.552 228.864a38.336 38.336 0 0 1 54.272 0l256 256a38.336 38.336 0 1 1-54.272 54.272l-256-256a38.336 38.336 0 0 1 0-54.272z" fill="#8e1b24"></path></g></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle; fill: currentcolor; overflow: hidden;" version="1.1" viewBox="0 0 1024 1024" fill="#000000" ><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M810.624 473.6a38.4 38.4 0 1 1 0 76.8H213.312a38.4 38.4 0 1 1 0-76.8h597.312z" fill="#8e1b24"></path><path d="M783.552 484.864a38.336 38.336 0 1 1 54.272 54.272l-256 256a38.336 38.336 0 1 1-54.272-54.272l256-256z" fill="#8e1b24"></path><path d="M527.552 228.864a38.336 38.336 0 0 1 54.272 0l256 256a38.336 38.336 0 1 1-54.272 54.272l-256-256a38.336 38.336 0 0 1 0-54.272z" fill="#8e1b24"></path></g></svg>
             </a>
             
             <div class="logo-container">
@@ -254,10 +254,32 @@
 
                 <button type="button" class="delivery-button">
                     Livraison
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle; fill: currentcolor; overflow: hidden;" version="1.1" viewBox="0 0 1024 1024" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M810.432 473.408a38.4 38.4 0 1 1 0 76.8H213.12a38.4 38.4 0 1 1 0-76.8h597.312z" fill="#FFFEFC"></path><path d="M783.296 484.672a38.4 38.4 0 0 1 54.336 54.208l-170.688 170.752a38.4 38.4 0 1 1-54.272-54.4l170.624-170.56z" fill="#FFFEFC"></path><path d="M612.672 313.984a38.336 38.336 0 0 1 54.272 0l170.688 170.624a38.4 38.4 0 0 1-54.336 54.336L612.672 368.256a38.336 38.336 0 0 1 0-54.272z" fill="#FFFEFC"></path></g></svg>
-                </button>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-van preview-icon"><path d="M13 6v5a1 1 0 0 0 1 1h6.102a1 1 0 0 1 .712.298l.898.91a1 1 0 0 1 .288.702V17a1 1 0 0 1-1 1h-3"/><path d="M5 18H3a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h12c1.1 0 2.1.8 2.4 1.8l1.176 4.2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>                </button>
             </div>
         </div>
+
+        <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-dialog-title">
+            <div class="dialog-box">
+                <div class="dialog-body">
+                    <h2 id="edit-dialog-title">Modifier votre gâteau</h2>
+
+                    <fieldset>
+                        <legend>Forme</legend>
+                        <div class="grid" id="shape-options"></div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Taille</legend>
+                        <div class="grid" id="size-options"></div>
+                    </fieldset>
+                </div>
+
+                <div class="dialog-actions">
+                    <button type="button" class="dialog-cancel" id="dialog-cancel">Annuler</button>
+                    <button type="button" class="dialog-apply" id="dialog-apply">Appliquer</button>
+                </div>
+            </div>
+        </dialog>
 
     </main>
 
