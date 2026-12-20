@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>Livraison &amp; Récupération | Délicio Ines</title>
+    <meta name="description" content="Finalisez votre commande chez Délicio Ines : vos coordonnées, livraison ou retrait à l'atelier, et récapitulatif.">
+    <meta name="robots" content="noindex, nofollow"> <!-- REMOVE at launch -->
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/pics/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/pics/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/pics/android-chrome-192x192.png">
+    <link rel="apple-touch-icon" href="assets/pics/apple-touch-icon.png">
+
+    <!-- Mobile browser color -->
+    <meta name="theme-color" content="#F8F3ED">
+
+    <!-- Styles & scripts (details.css = shared base, delivery.css = this page only) -->
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="delivery.css">
+    <script src="main.js" defer></script>
+    <script src="delivery.js" defer></script>
+
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Great+Vibes&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+</head>
+<body class="poppins">
+
+    <header>
+        <div class="stripe">
+            <svg fill="#FFFEFC" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke="#FFFEFC" color="rgb(255, 254, 252)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g data-name="Layer 2"> <g data-name="alert-triangle"> <rect width="24" height="24" transform="rotate(90 12 12)" opacity="0"></rect> <path d="M22.56 16.3L14.89 3.58a3.43 3.43 0 0 0-5.78 0L1.44 16.3a3 3 0 0 0-.05 3A3.37 3.37 0 0 0 4.33 21h15.34a3.37 3.37 0 0 0 2.94-1.66 3 3 0 0 0-.05-3.04zM12 17a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm1-4a1 1 0 0 1-2 0V9a1 1 0 0 1 2 0z"></path> </g> </g> </g></svg>
+            <p>Acompte Obligatoire de 50% avant la préparation</p>
+        </div>
+
+        <nav>
+            <!-- href is completed by delivery.js so the choices come back -->
+            <a href="details.html?edit=1" class="back-button" id="back-link" aria-label="Retour">
+                <svg xmlns="http://www.w3.org/2000/svg" width ="2rem" class="icon" style="vertical-align: middle; fill: currentcolor; overflow: hidden;" version="1.1" viewBox="0 0 1024 1024" fill="#000000" ><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M810.624 473.6a38.4 38.4 0 1 1 0 76.8H213.312a38.4 38.4 0 1 1 0-76.8h597.312z" fill="#8e1b24"></path><path d="M783.552 484.864a38.336 38.336 0 1 1 54.272 54.272l-256 256a38.336 38.336 0 1 1-54.272-54.272l256-256z" fill="#8e1b24"></path><path d="M527.552 228.864a38.336 38.336 0 0 1 54.272 0l256 256a38.336 38.336 0 1 1-54.272 54.272l-256-256a38.336 38.336 0 0 1 0-54.272z" fill="#8e1b24"></path></g></svg>
+            </a>
+
+            <div class="logo-container">
+                <img src="./assets/pics/logo-image.png" alt="logo image" srcset="">
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page">
+
+            <h1>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#8e1b24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+                Livraison &amp; Récupération
+            </h1>
+
+            <div class="layout">
+
+                <!-- LEFT: form -->
+                <div class="col-form">
+
+                    <section class="contact">
+                        <h2>1. Vos coordonnées</h2>
+
+                        <div class="card">
+                            <label for="fullname">Nom et prénom</label>
+                            <input type="text" id="fullname" name="fullname" placeholder="Ex: Sarah Mansouri" autocomplete="name">
+                            <small class="error" id="name-error" hidden>Entrez votre nom et prénom.</small>
+
+                            <label for="phone">Numéro de téléphone</label>
+                            <input type="tel" id="phone" name="phone" inputmode="tel" placeholder="Ex: 0550 12 34 56" autocomplete="tel">
+                            <small class="error" id="phone-error" hidden>Entrez un numéro valide, par exemple 0550 12 34 56.</small>
+                        </div>
+                    </section>
+
+                    <section class="mode">
+                        <h2>2. Mode de récupération</h2>
+
+                        <div class="mode-cards">
+                            <label class="mode-card">
+                                <input type="radio" name="mode" value="delivery" class="sr-only" checked>
+                                <span class="mode-body">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+                                    <strong>Point de livraison</strong>
+                                    <span class="mode-sub">La Tour ou Ath Douala</span>
+                                    <span class="mode-tag">+ Frais applicables</span>
+                                </span>
+                            </label>
+
+                            <label class="mode-card">
+                                <input type="radio" name="mode" value="pickup" class="sr-only">
+                                <span class="mode-body">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>
+                                    <strong>Retrait à l’Atelier</strong>
+                                    <span class="mode-sub">Tizi Ouzou (Gratuit)</span>
+                                    <span class="mode-tag">Adresse sur WhatsApp</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="points" id="delivery-points">
+                            <h3>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                Options de livraison
+                            </h3>
+                            <p>Choisir le point de livraison</p>
+
+                            <!-- built by delivery.js from DELIVERY_POINTS -->
+                            <div class="grid" id="point-options"></div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- RIGHT: recap -->
+                <aside class="col-recap">
+                    <section class="recap">
+                        <h2>3. Récapitulatif de votre commande</h2>
+
+                        <div class="card">
+                            <div class="recap-head">
+                                <img src="./assets/pics/7cm-cake.jpeg" alt="" class="recap-thumb">
+                                <h3 id="recap-title">Gâteau Personnalisé</h3>
+
+                                <a href="details.html?edit=1" class="edit-link" id="edit-link">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+                                    Modifier
+                                </a>
+                            </div>
+
+                            <ul class="recap-lines" id="recap-lines"></ul>
+                            <p class="recap-meta" id="recap-meta"></p>
+
+                            <div class="recap-total">
+                                <p class="subtotal">
+                                    <span>Sous-total :</span>
+                                    <strong id="subtotal">0 DA</strong>
+                                </p>
+                                <p class="fee-line">
+                                    <span>Livraison :</span>
+                                    <span id="fee-text">À confirmer selon point de livraison</span>
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
+
+            </div>
+        </div>
+
+        <!-- fixed bar: same structure as the details page -->
+        <div class="checkout">
+            <div class="deposit">
+                <svg fill="#8e1b24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke="#FFFEFC" color="rgb(255, 254, 252)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g data-name="Layer 2"> <g data-name="alert-triangle"> <rect width="24" height="24" transform="rotate(90 12 12)" opacity="0"></rect> <path d="M22.56 16.3L14.89 3.58a3.43 3.43 0 0 0-5.78 0L1.44 16.3a3 3 0 0 0-.05 3A3.37 3.37 0 0 0 4.33 21h15.34a3.37 3.37 0 0 0 2.94-1.66 3 3 0 0 0-.05-3.04zM12 17a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm1-4a1 1 0 0 1-2 0V9a1 1 0 0 1 2 0z"></path> </g> </g> </g></svg>
+                <p>Acompte requis (50% avant préparation) :</p>
+                <span id="deposit-price">0 DA</span>
+            </div>
+
+            <div class="total-bar">
+                <div>
+                    <p>Total estimé : <span id="total-price">0 DA</span></p>
+                    <small id="total-note">Hors frais de livraison éventuels</small>
+                </div>
+
+                <div class="confirm">
+                    <button type="button" class="delivery-button" id="confirm-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><g transform="translate(7 7) scale(.42)" stroke-width="3.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g></svg>
+                        Confirmer sur WhatsApp
+                    </button>
+                    <small>Envoi du récapitulatif directement</small>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

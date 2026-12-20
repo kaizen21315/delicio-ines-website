@@ -114,12 +114,18 @@ h6 {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: .4rem;
     z-index: 100000;
     position: relative;
+    font-size: .6rem;
+    font-weight: 500;
+    color: var(--color-white);
+    padding: 12px 10px;
+
 }
 
 .stripe svg{
-    width: 1rem;
+    width: .7rem;
 }
 
 .stripe p{
@@ -439,7 +445,23 @@ label.simple:has(input:focus-visible){
     color: var(--color-muted);
 }
 
-/* visually hidden but still focusable (keyboard + screen readers) */
+.layers-note{
+    margin-bottom: .8rem;
+}
+
+.photo-note,
+.layers-note{
+    margin-top: 1rem;
+    padding: .6rem .8rem;
+    border: 1.5px dashed var(--great-vibes-color);
+    border-radius: .5rem;
+    background-color: var(--color-secondary);
+    font-size: .7rem;
+    color: var(--color-muted);
+}
+
+
+
 .sr-only{
     position: absolute;
     width: 1px;
@@ -667,5 +689,250 @@ body:has(dialog[open]){
 
     .reminder svg{
         transition: none;
+    }
+}
+
+/* ========== TABLET (768px and up) ========== */
+@media (min-width: 48rem){
+
+    /* header */
+    .stripe p{
+        font-size: .75rem;
+    }
+
+    nav{
+        padding: .5rem max(1rem, calc((100% - 72rem) / 2));
+    }
+
+    .logo-container img{
+        width: 10rem;
+    }
+
+    /* page container: centered, max 72rem */
+    main{
+        padding-top: 1.5rem;
+        padding-inline: max(1.5rem, calc((100% - 72rem) / 2));
+    }
+
+    h1{
+        font-size: 1.5rem;
+    }
+
+    h1 svg{
+        width: 1.8rem;
+    }
+
+    .reminder{
+        padding: .8rem 1rem;
+    }
+
+    .reminder p{
+        font-size: .8rem;
+    }
+
+    .reminder svg{
+        width: 1.3rem;
+    }
+
+    .menu h2,
+    .infos h2{
+        font-size: 1.2rem;
+    }
+
+    .menu .cake-image img{
+        width: 12rem;
+    }
+
+    /* the two layers side by side */
+    .choices{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        align-items: start;
+    }
+
+    .choices > p{
+        grid-column: 1 / -1;
+        margin: 0;
+    }
+
+    .choices fieldset{
+        margin-bottom: 0;
+        padding: 1rem 1.2rem 1.2rem;
+    }
+
+    .choosing-instruction{
+        font-size: 1.8rem;
+    }
+
+    legend{
+        font-size: 1rem;
+    }
+
+    fieldset h3{
+        font-size: .8rem;
+    }
+
+    label.simple{
+        font-size: .9rem;
+    }
+
+    .badge{
+        font-size: .7rem;
+    }
+
+    .grid label{
+        font-size: .85rem;
+    }
+
+    .grid label small{
+        font-size: .8rem;
+    }
+
+    /* infos */
+/* ========== INFOS: message | date, photo note full width ========== */
+@media (min-width: 48rem){
+
+    .infos{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1.5rem;
+        align-items: start;
+    }
+
+    /* title across the full width */
+    .infos h2{
+        grid-column: 1 / -1;
+    }
+
+    /* left: message */
+    .infos label[for="message"]{
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .infos #message{
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    /* right: date */
+    .infos label[for="event-date"]{
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .infos #event-date{
+        grid-column: 2;
+        grid-row: 3;
+    }
+
+    .infos .error{
+        grid-column: 2;
+        grid-row: 4;
+    }
+
+    /* bottom: photo note across the full width */
+    .infos .photo-note{
+        grid-column: 1 / -1;
+        grid-row: 5;
+        text-align: center;
+    }
+
+    /* inputs and note fill their cell (overrides the 32rem max from before) */
+    .infos input[type="text"],
+    .infos input[type="date"],
+    .infos .photo-note{
+        width: 100%;
+        max-width: none;
+    }
+}
+
+    /* checkout bar: background full width, content aligned with the page */
+    .checkout{
+        padding-inline: max(1.5rem, calc((100% - 72rem) / 2));
+        padding-inline: max(1.5rem, calc((100% - 72rem) / 2));
+        width: 38rem;
+        margin-inline: auto;
+        margin-bottom: 2rem;
+        border-radius: 0.4rem;
+        border: 1px solid var(--great-vibes-color);
+        box-shadow: 0px 0px 46px 10px var(--color-accent-light);
+    }
+
+    .deposit{
+        font-size: .85rem;
+    }
+
+    .total-bar p{
+        font-size: .95rem;
+    }
+
+    .total-bar small{
+        font-size: .7rem;
+    }
+
+    .delivery-button{
+        padding: .8rem 1.4rem;
+        font-size: .9rem;
+    }
+
+    /* dialog */
+    .edit-dialog{
+        width: min(92vw, 34rem);
+    }
+
+    .dialog-body{
+        padding: 1.2rem 1.2rem .6rem;
+    }
+
+    .dialog-body h2{
+        font-size: 1.2rem;
+    }
+
+    .dialog-actions{
+        padding-inline: 1.2rem;
+    }
+
+    #size-options{
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* ========== DESKTOP (1024px and up) ========== */
+@media (min-width: 64rem){
+
+    main{
+        padding-bottom: 8rem;
+    }
+
+    h1{
+        font-size: 1.8rem;
+    }
+
+    .menu .cake-image img{
+        width: 14rem;
+    }
+
+    .choices{
+        gap: 1.5rem;
+    }
+
+    /* checkout bar becomes one row: deposit | total + button */
+    .checkout{
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        width: 77rem;
+    }
+
+    .deposit{
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    .total-bar{
+        flex: 1.3;
     }
 }

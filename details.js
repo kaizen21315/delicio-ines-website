@@ -77,11 +77,52 @@ function getLayer(name) {
     const checked = document.querySelector(`input[name="${name}"]:checked`);
 
     if (!checked || checked.value === 'simple') {
-        return { label: null, extra: 0 };
+        return { label: null, extra: 0, value: 'simple' };
     }
 
     const label = checked.nextElementSibling.firstChild.textContent.trim();
-    return { label, extra: LAYER_EXTRA };
+    return { label, extra: LAYER_EXTRA, value: checked.value };
+}
+
+// coming back from the delivery page (?edit=1): put the old choices back
+function restoreOrder() {
+    if (params.get('edit') !== '1') return;
+
+    let saved = null;
+
+    try {
+        saved = JSON.parse(sessionStorage.getItem('delicioOrder'));
+    } catch {
+        return;
+    }
+
+    if (!saved) return;
+
+    [['couche1', saved.layer1Value], ['couche2', saved.layer2Value]].forEach(([name, value]) => {
+        const radio = document.querySelector(`input[name="${name}"][value="${value}"]`);
+        if (radio) radio.checked = true;
+    });
+
+    messageInput.value = saved.message || '';
+
+    // keep the old date only if it is still allowed
+    if (saved.eventDate && saved.eventDate >= dateInput.min) {
+        dateInput.value = saved.eventDate;
+    }
+}
+
+// the two layers must match: both simple, or both customized
+function syncLayers(changedRadio) {
+    const otherName = changedRadio.name === 'couche1' ? 'couche2' : 'couche1';
+    const other = document.querySelector(`input[name="${otherName}"]:checked`);
+
+    const changedIsSimple = changedRadio.value === 'simple';
+    const otherIsSimple = other.value === 'simple';
+
+    if (changedIsSimple === otherIsSimple) return;
+
+   const targetValue = changedIsSimple ? 'simple' : changedRadio.value;
+    document.querySelector(`input[name="${otherName}"][value="${targetValue}"]`).checked = true;
 }
 
 // builds the radio cards inside the dialog from SHAPES / SIZES
@@ -178,14 +219,18 @@ const minDate = new Date();
 minDate.setDate(minDate.getDate() + MIN_DAYS);
 dateInput.min = toInputDate(minDate);
 
+restoreOrder();
+
 updateSummary();
 
 
 /* ---------- events ---------- */
 // only the layer radios (not the ones inside the dialog)
 document.querySelectorAll('.choices input[type="radio"]').forEach((radio) => {
-    radio.addEventListener('change', updateSummary);
-});
+    radio.addEventListener('change', () => {
+        syncLayers(radio);
+        updateSummary();
+    });});
 
 dateInput.addEventListener('input', () => {
     dateInput.classList.remove('invalid');
@@ -250,9 +295,14 @@ deliveryBtn.addEventListener('click', () => {
     const order = {
         forme,
         size,
+        shapeKey,
+        sizeKey,
         basePrice,
+        layerExtra: LAYER_EXTRA,
         layer1: layer1.label || 'Simple',
         layer2: layer2.label || 'Simple',
+        layer1Value: layer1.value,
+        layer2Value: layer2.value,
         message: messageInput.value.trim(),
         eventDate: dateInput.value,
         total,
