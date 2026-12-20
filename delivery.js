@@ -1,10 +1,8 @@
-/*  settings  */
-const WHATSAPP_NUMBER = '213557364078';   // international format, no + and no leading 0
 
 // fee: a number in DA, or null while the price is not decided ("À confirmer")
 const DELIVERY_POINTS = {
-    'la-tour':    { label: 'La Tour Tizi Ouzou',    fee: 300 },
-    'ath-douala': { label: 'Ath Douala Tizi Ouzou', fee: 300 }
+    'la-tour':    { label: 'La Tour Tizi Ouzou',    fee: DELIVERY_FEE },
+    'ath-douala': { label: 'Ath Douala Tizi Ouzou', fee: DELIVERY_FEE }
 };
 
 
@@ -49,10 +47,6 @@ const confirmBtn = document.getElementById('confirm-btn');
 
 
 /* ---------- helpers ---------- */
-function formatDA(amount) {
-    return amount.toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ') + ' DA';
-}
-
 // "2026-12-28" -> "28 décembre" (the year is added only if it is not this year)
 function formatDate(isoDate) {
     const [year, month, day] = isoDate.split('-').map(Number);
@@ -279,7 +273,7 @@ function buildMessage(customer) {
 }
 
 
-/* ---------- init ---------- */
+/* init */
 // (if the order is missing we are already leaving the page)
 if (order && order.layerExtra !== undefined) {
     buildPoints();

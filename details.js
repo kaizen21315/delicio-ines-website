@@ -1,9 +1,3 @@
-/*  settings  */
-const LAYER_EXTRA = 250;
-const DEPOSIT_RATE = 0.5;
-const MIN_DAYS = 7;           
-
-
 /*  product info (from the URL, with defaults) */
 
 const params = new URLSearchParams(window.location.search);
@@ -62,10 +56,6 @@ const cancelBtn = document.getElementById('dialog-cancel');
 
 
 /* ---------- helpers ---------- */
-function formatDA(amount) {
-    return amount.toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ') + ' DA';
-}
-
 function toInputDate(date) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -309,6 +299,12 @@ deliveryBtn.addEventListener('click', () => {
         deposit
     };
 
-    sessionStorage.setItem('delicioOrder', JSON.stringify(order));
+    try {
+        sessionStorage.setItem('delicioOrder', JSON.stringify(order));
+    } catch {
+        alert('Votre navigateur bloque l’enregistrement de la commande. Ouvrez le site dans Chrome ou Safari, ou contactez-nous sur WhatsApp.');
+        return;
+    }
+
     window.location.href = 'delivery.html';
 });
