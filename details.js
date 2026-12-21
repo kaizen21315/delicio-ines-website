@@ -9,23 +9,24 @@ const SHAPES = {
 };
 
 const SIZES = {
-    7:  { label: '7 cm (2 à 3 parts)',    price: 1000 },
-    12: { label: '12 cm (5 à 7 parts)',   price: 2000 },
-    16: { label: '16 cm (11 à 13 parts)', price: 3000 },
-    21: { label: '21 cm (15 à 18 parts)', price: 4500 },
-    26: { label: '26 cm (21 à 23 parts)', price: 6000 },
-    31: { label: '31 cm (26 à 28 parts)', price: 7500 }
+    7:  { label: '7 cm (2 à 3 parts)',    price: 1000, layer: 250 },
+    12: { label: '12 cm (5 à 7 parts)',   price: 2000, layer: 300 },
+    16: { label: '16 cm (11 à 13 parts)', price: 3000, layer: 500 },
+    21: { label: '21 cm (15 à 18 parts)', price: 4500, layer: 750 },
+    26: { label: '26 cm (21 à 23 parts)', price: 6000, layer: 950 },
+    31: { label: '31 cm (26 à 28 parts)', price: 7500, layer: 1100 }
 };
 /* ---------- current choice (shape + size) ---------- */
 let shapeKey = SHAPES[params.get('shape')] ? params.get('shape') : 'rond';
 let sizeKey = SIZES[params.get('size')] ? params.get('size') : '7';
 
-let forme, size, basePrice, shortSize;
+let forme, size, basePrice, shortSize, layerExtra;
 
 function readChoice() {
     forme = SHAPES[shapeKey];
     size = SIZES[sizeKey].label;
     basePrice = SIZES[sizeKey].price;
+    layerExtra = SIZES[sizeKey].layer;
     shortSize = size.split(' (')[0];
 }
 
@@ -71,7 +72,7 @@ function getLayer(name) {
     }
 
     const label = checked.nextElementSibling.firstChild.textContent.trim();
-    return { label, extra: LAYER_EXTRA, value: checked.value };
+    return { label, extra: layerExtra, value: checked.value };
 }
 
 // coming back from the delivery page (?edit=1): put the old choices back
@@ -174,6 +175,11 @@ function renderChoice() {
     formeEl.textContent = forme;
     sizeEl.textContent = size;
     startingPriceEl.textContent = formatDA(basePrice);
+
+    // the price under each filling depends on the size
+    document.querySelectorAll('[data-layer-extra]').forEach((el) => {
+        el.textContent = `+${formatDA(layerExtra)}`;
+    });
 }
 
 function updateSummary() {
@@ -288,7 +294,7 @@ deliveryBtn.addEventListener('click', () => {
         shapeKey,
         sizeKey,
         basePrice,
-        layerExtra: LAYER_EXTRA,
+        layerExtra,
         layer1: layer1.label || 'Simple',
         layer2: layer2.label || 'Simple',
         layer1Value: layer1.value,

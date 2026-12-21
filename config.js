@@ -1,5 +1,4 @@
-/*  the ONLY place to edit prices and her number  */
-const LAYER_EXTRA = 250;
+/*  price and phone number  */
 const DEPOSIT_RATE = 0.5;
 const MIN_DAYS = 7;
 const DELIVERY_FEE = 300;
@@ -10,10 +9,6 @@ function formatDA(amount) {
 }
 
 /*  fill the texts that show these values  */
-document.querySelectorAll('[data-layer-extra]').forEach((el) => {
-    el.textContent = `+${formatDA(LAYER_EXTRA)}`;
-});
-
 document.querySelectorAll('[data-delivery-fee]').forEach((el) => {
     el.textContent = formatDA(DELIVERY_FEE);
 });
